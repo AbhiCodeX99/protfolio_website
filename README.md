@@ -1,39 +1,67 @@
-# Developer Portfolio — Abhishek Patel
 
-A modern, responsive full-stack developer portfolio built with **React**, **TypeScript**, **Tailwind CSS**, and **Motion**, featuring interactive sections, custom brand/tech icons, certificate previews with custom issuer logos, and a contact form with a **Node.js + Express + MySQL** backend and **Gmail compose** fallback.
+# Personal Portfolio Website
+
+A modern and responsive portfolio website showcasing my skills, projects, education, certifications, and professional experience as a Full Stack Developer.
+
+## About the Project
+
+A personal platform to showcase my development journey, technical expertise, and completed projects through a clean and user-friendly interface.
 
 ## Features
 
-- **Responsive UI & Dark Mode**: Clean layout with smooth scrolling navigation and dark/light theme support.
-- **Certificates Showcase (`CertificatesSection`)**: Displays certificate previews, topics/tools, and custom issuer logos (such as `/images/P1.jpeg` for `cert-6`) alongside fallback icons.
-- **Custom Tech & Brand Icons (`TechIcons`)**: Support for icons including Word, PowerPoint, Excel, VMware, ChatGPT, Gemini, Illustrator, and social links.
-- **Contact Form (`ContactSection`)**:
-  - Client-side validation for name, email, subject, and message.
-  - Saves submitted messages to MySQL (`portfolio_db.contact_messages`) via `POST /api/contact`.
-  - Clears form inputs upon submission while retaining draft data for **Open in Gmail** compose, and dismisses the ready banner once clicked.
-  - Copy-to-clipboard email button, phone/location cards, social links, and an embedded Google Map of Thane, Maharashtra.
-- **Footer (`Footer`)**: Custom brand logo (`/images/logo.png`), role details, quick navigation links, social links, and dynamic copyright year.
+- Home
+- About Me
+- Technical Skills
+- Projects
+- Experience
+- Education
+- Certifications
+- Contact Form
+- Responsive Design
+
+## Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- React.js
+- Next.js
+- Tailwind CSS
+- Node.js
+
+## Installation and Setup
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Run Development Server
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser.
 
 ## Project Structure
 
 ```text
-.
+protfolio_website/
 ├── public/
-│   └── images/
-│       ├── logo.png
-│       ├── P1.jpeg
-│       └── q6.png
-├── server/
-│   └── server.js              # Express + MySQL API (optional backend)
 ├── src/
-│   ├── components/
-│   │   ├── CertificatesSection.tsx
-│   │   ├── ContactSection.tsx
-│   │   ├── Footer.tsx
-│   │   ├── Navbar.tsx
-│   │   └── TechIcons.tsx
-│   ├── data/
-│   │   └── portfolio.ts
-│   └── utils/
-│       └── portfolioHelpers.ts
+├── package.json
+├── package-lock.json
+├── .gitignore
 └── README.md
+```
+
+## Contact
+
+- **GitHub:** [AbhiCodeX99](https://github.com/AbhiCodeX99)
+- **Email:** ap2671310@gmail.com
+
+## License
+
+Created for personal portfolio and professional showcase.
