@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Space Grotesk', 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* ─── Exact Palette ─────────────────────────────────── */
+    --color-canvas:          #F5F5FA;   /* page background   */
+    --color-surface:         #FFFFFF;   /* card/panel white  */
+    --color-lavender:        #E8E4FF;   /* soft lavender     */
+    --color-primary:         #7C6CF2;   /* primary purple    */
+    --color-primary-hover:   #6058d8;   /* hover state       */
+    --color-primary-deep:    #5048c8;   /* active/pressed    */
+    --color-soft-blue:       #8BB8FF;
+    --color-soft-cyan:       #9FE4E9;
+    --color-soft-pink:       #F2DDF7;
+    --color-text-main:       #1C1C2E;   /* primary text      */
+    --color-text-secondary:  #77788B;   /* secondary text    */
+    --color-border:          #E5E5EF;   /* default border    */
+
+    /* Shadows using primary hue */
+    --shadow-soft-sm: 0 2px 8px -1px rgba(124,108,242,0.06), 0 1px 3px rgba(0,0,0,0.02);
+    --shadow-soft-md: 0 6px 20px -3px rgba(124,108,242,0.08), 0 2px 6px -1px rgba(0,0,0,0.02);
+    --shadow-soft-lg: 0 16px 36px -4px rgba(124,108,242,0.10), 0 4px 12px -2px rgba(0,0,0,0.03);
+    --shadow-glow:    0 0 24px -2px rgba(124,108,242,0.15);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    color: var(--color-text-main);
+    background-color: var(--color-canvas);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  p {
+    max-width: 70ch;
+    line-height: 1.7;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Ambient grid texture (light only) ─────────────────── */
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(124, 108, 242, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ─── Lavender ambient glow (hero backdrop) ─────────────── */
+.bg-lavender-glow {
+  background: radial-gradient(ellipse 70% 45% at 50% -10%, rgba(196, 181, 253, 0.26), rgba(232, 228, 255, 0.10) 60%, transparent 100%);
+}
+
+/* ─── Glassmorphic card utility ─────────────────────────── */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border);
+}
+
+/* ─── Prose paragraph utility ───────────────────────────── */
+.prose-paragraph {
+  max-width: 65ch;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+/* ─── Custom scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 108, 242, 0.20);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 108, 242, 0.38);
+}
